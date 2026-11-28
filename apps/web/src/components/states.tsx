@@ -1,11 +1,25 @@
+import { Card } from '@/components/card';
+
 export function EmptyState(props: { message: string }) {
-  return <p className="rounded-2xl bg-white p-8 text-sm text-slate-500">{props.message}</p>;
+  return (
+    <Card className="px-[30px] py-[32px]">
+      <p className="text-[14.22px] text-[#89868d]">{props.message}</p>
+    </Card>
+  );
 }
 
 export function ErrorState(props: { message: string }) {
-  return <p className="rounded-2xl bg-rose-50 p-8 text-sm text-rose-700">{props.message}</p>;
+  return (
+    <Card className="px-[30px] py-[32px]">
+      <p className="text-[14.22px] text-[#f93131]">{props.message}</p>
+    </Card>
+  );
 }
 
 export function LoadingState() {
-  return <p className="rounded-2xl bg-white p-8 text-sm text-slate-500">Loading…</p>;
+  return (
+    <Card className="px-[30px] py-[32px]">
+      <p className="text-[14.22px] text-[#89868d]">Loading…</p>
+    </Card>
+  );
 }

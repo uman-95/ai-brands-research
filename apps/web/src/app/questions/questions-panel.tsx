@@ -3,8 +3,12 @@
 import { useState } from 'react';
 import type { Question } from '@ai-brands/shared';
 import { api } from '@/lib/api';
-import { DataTable } from '@/components/data-table';
+import { Button } from '@/components/button';
+import { Card } from '@/components/card';
+import { DataTable, tableCellClass, tableRowClass } from '@/components/data-table';
+import { TextField } from '@/components/field';
 import { EmptyState, ErrorState } from '@/components/states';
+import { formatListingDate } from '@/lib/format-date';
 
 export function QuestionsPanel(props: { initial: Question[] }) {
   const [items, setItems] = useState(props.initial);
@@ -64,44 +68,47 @@ export function QuestionsPanel(props: { initial: Question[] }) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl bg-white p-5 shadow-sm">
-        <div className="flex gap-3">
-          <input
-            className="flex-1 rounded-xl border border-slate-200 px-4 py-3"
+    <div className="space-y-[30px]">
+      <Card className="p-[20px]">
+        <div className="flex flex-col gap-[15px] sm:flex-row">
+          <TextField
+            className="min-w-0 flex-1 sm:w-auto"
             placeholder="Buyer question"
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <button
-            className="rounded-xl bg-[#5b5ce6] px-4 py-3 text-white disabled:opacity-50"
-            disabled={busy || text.trim().length < 8}
-            onClick={() => void onCreate()}
-          >
-            {editing ? 'Save' : 'Add'}
-          </button>
-          <button
-            className="rounded-xl border border-slate-200 px-4 py-3 disabled:opacity-50"
-            disabled={busy}
-            onClick={() => void onSeed()}
-          >
-            Seed 10
-          </button>
+          <div className="flex gap-[15px]">
+            <Button
+              className="flex-1 sm:flex-none"
+              disabled={busy || text.trim().length < 8}
+              onClick={() => void onCreate()}
+            >
+              {editing ? 'Save' : 'Add'}
+            </Button>
+            <Button
+              className="flex-1 sm:flex-none"
+              variant="ghost"
+              disabled={busy}
+              onClick={() => void onSeed()}
+            >
+              Seed 10
+            </Button>
+          </div>
         </div>
-      </div>
+      </Card>
       {error ? <ErrorState message={error} /> : null}
       {items.length === 0 ? (
         <EmptyState message="No questions yet. Seed 10 buyer questions to start." />
       ) : (
-        <DataTable headers={['ID', 'Question', 'Updated', '']}>
+        <DataTable headers={['ID', 'Question', 'Updated', '']} stickyLast>
           {items.map((item) => (
-            <tr key={item.id} className="border-b border-slate-50">
-              <td className="px-5 py-4">{item.id}</td>
-              <td className="px-5 py-4">{item.text}</td>
-              <td className="px-5 py-4 text-slate-500">{new Date(item.updatedAt).toLocaleString()}</td>
-              <td className="px-5 py-4 text-right">
+            <tr key={item.id} className={tableRowClass}>
+              <td className={tableCellClass}>{item.id}</td>
+              <td className={tableCellClass}>{item.text}</td>
+              <td className={tableCellClass}>{formatListingDate(item.updatedAt)}</td>
+              <td className={`${tableCellClass} sticky right-0 bg-white text-right`}>
                 <button
-                  className="mr-3 text-[#5b5ce6]"
+                  className="mr-4 cursor-pointer text-[14.22px] text-[#6e39cb]"
                   onClick={() => {
                     setEditing(item);
                     setText(item.text);
@@ -109,7 +116,10 @@ export function QuestionsPanel(props: { initial: Question[] }) {
                 >
                   Edit
                 </button>
-                <button className="text-rose-600" onClick={() => void onDelete(item.id)}>
+                <button
+                  className="cursor-pointer text-[14.22px] text-[#f93131]"
+                  onClick={() => void onDelete(item.id)}
+                >
                   Delete
                 </button>
               </td>

@@ -7,10 +7,14 @@
     "build": "next build",
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src --config ../../eslint.config.js"
+    "lint": "eslint src --config ../../eslint.config.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ai-brands/shared": "workspace:*",
+    "@lobehub/icons": "^6.20.0",
+    "lucide-react": "^1.82.0",
+    "moment": "^2.31.0",
     "next": "^15.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

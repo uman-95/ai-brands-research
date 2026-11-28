@@ -5,10 +5,18 @@ import { AnalyticsPanel } from './analytics-panel';
 
 export default async function AnalyticsPage() {
   try {
-    const data = await api.analytics.list({});
+    const [data, questions, runs] = await Promise.all([
+      api.analytics.list({}),
+      api.questions.list(),
+      api.runs.list(),
+    ]);
     return (
       <Shell title="Analytics">
-        <AnalyticsPanel initial={data.items} />
+        <AnalyticsPanel
+          initial={data.items}
+          questionCount={questions.items.length}
+          runs={runs.items}
+        />
       </Shell>
     );
   } catch (error) {

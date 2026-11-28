@@ -3,8 +3,12 @@
 import { useEffect, useState } from 'react';
 import type { Run } from '@ai-brands/shared';
 import { api } from '@/lib/api';
-import { DataTable } from '@/components/data-table';
+import { Badge } from '@/components/badge';
+import { Button } from '@/components/button';
+import { Card } from '@/components/card';
+import { DataTable, tableCellClass, tableRowClass } from '@/components/data-table';
 import { EmptyState, ErrorState } from '@/components/states';
+import { formatListingDate } from '@/lib/format-date';
 
 export function JobsPanel(props: { initial: Run[] }) {
   const [items, setItems] = useState(props.initial);
@@ -17,17 +21,20 @@ export function JobsPanel(props: { initial: Run[] }) {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      void api.runs.list().then((result) => {
-        setItems(result.items);
-        for (const run of result.items) {
-          if (run.status === 'completed' && !seenCompleted.has(run.id)) {
-            setToast(`Run ${run.id} finished`);
-            setSeenCompleted((current) => new Set(current).add(run.id));
+      void api.runs
+        .list()
+        .then((result) => {
+          setItems(result.items);
+          for (const run of result.items) {
+            if (run.status === 'completed' && !seenCompleted.has(run.id)) {
+              setToast(`Run ${run.id} finished`);
+              setSeenCompleted((current) => new Set(current).add(run.id));
+            }
           }
-        }
-      }).catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Failed to refresh runs');
-      });
+        })
+        .catch((err: unknown) => {
+          setError(err instanceof Error ? err.message : 'Failed to refresh runs');
+        });
     }, 2000);
     return () => clearInterval(timer);
   }, [seenCompleted]);
@@ -46,18 +53,16 @@ export function JobsPanel(props: { initial: Run[] }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-[30px]">
       <div className="flex justify-end">
-        <button
-          className="rounded-xl bg-[#5b5ce6] px-4 py-3 text-white disabled:opacity-50"
-          disabled={busy}
-          onClick={() => void startRun()}
-        >
+        <Button disabled={busy} onClick={() => void startRun()}>
           Start run
-        </button>
+        </Button>
       </div>
       {toast ? (
-        <div className="rounded-2xl bg-emerald-50 px-5 py-4 text-emerald-800">{toast}</div>
+        <Card className="bg-[#d7ffc3] px-[20px] py-[16px] text-[14.22px] text-[#3a3541]">
+          {toast}
+        </Card>
       ) : null}
       {error ? <ErrorState message={error} /> : null}
       {items.length === 0 ? (
@@ -65,17 +70,19 @@ export function JobsPanel(props: { initial: Run[] }) {
       ) : (
         <DataTable headers={['Run', 'Status', 'Progress', 'Spend', 'Started']}>
           {items.map((run) => (
-            <tr key={run.id} className="border-b border-slate-50">
-              <td className="px-5 py-4">{run.id}</td>
-              <td className="px-5 py-4">
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs uppercase">{run.status}</span>
+            <tr key={run.id} className={tableRowClass}>
+              <td className={tableCellClass}>{run.id}</td>
+              <td className={tableCellClass}>
+                <Badge label={run.status} />
               </td>
-              <td className="px-5 py-4">
+              <td className={tableCellClass}>
                 {run.jobCounts.completed}/{run.jobCounts.total} done · {run.jobCounts.failed} failed
               </td>
-              <td className="px-5 py-4">${run.spentUsd.toFixed(4)} / ${run.budgetUsd.toFixed(2)}</td>
-              <td className="px-5 py-4 text-slate-500">
-                {run.startedAt ? new Date(run.startedAt).toLocaleString() : '—'}
+              <td className={tableCellClass}>
+                ${run.spentUsd.toFixed(4)} / ${run.budgetUsd.toFixed(2)}
+              </td>
+              <td className={tableCellClass}>
+                {run.startedAt ? formatListingDate(run.startedAt) : '—'}
               </td>
             </tr>
           ))}

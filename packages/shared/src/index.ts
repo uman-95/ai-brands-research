@@ -9,7 +9,9 @@ export {
 } from './errors.js';
 export {
   providerSlugs,
+  providerDisplayNames,
   isProviderSlug,
+  providerDisplayName,
   type ProviderSlug,
 } from './providers/types.js';
 export {
