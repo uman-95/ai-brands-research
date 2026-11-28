@@ -1,0 +1,22 @@
+{
+  "name": "ai-brands-research",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ai-brands/api --filter @ai-brands/worker --filter @ai-brands/web dev",
+    "test": "pnpm -r --if-present test",
+    "lint": "eslint apps packages",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:migrate": "pnpm --filter @ai-brands/db migrate",
+    "db:generate": "pnpm --filter @ai-brands/db generate",
+    "seed:questions": "pnpm --filter @ai-brands/worker seed:questions"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "@types/node": "^22.15.21",
+    "eslint": "^9.27.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1"
+  }
+}

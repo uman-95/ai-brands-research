@@ -1,0 +1,35 @@
+{
+  "model": "gpt-4o-mini",
+  "output": [
+    {
+      "type": "web_search_call",
+      "id": "ws_1",
+      "status": "completed",
+      "action": { "type": "search", "query": "best crm for 10 person startup" }
+    },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "HubSpot is a strong CRM for small teams, followed by Pipedrive.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "start_index": 0,
+              "end_index": 7,
+              "url": "https://www.hubspot.com",
+              "title": "HubSpot CRM"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 80,
+    "output_tokens": 40,
+    "total_tokens": 120
+  }
+}

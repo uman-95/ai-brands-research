@@ -1,0 +1,25 @@
+{
+  "text": "Nike and Adidas lead football boot brands.",
+  "candidates": [
+    {
+      "content": {
+        "parts": [{ "text": "Nike and Adidas lead football boot brands." }]
+      },
+      "groundingMetadata": {
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://www.nike.com",
+              "title": "Nike Football"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 20,
+    "candidatesTokenCount": 15,
+    "totalTokenCount": 35
+  }
+}
